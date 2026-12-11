@@ -28,7 +28,13 @@
       <img class="lamp-photo home-photo" src="lamp.webp" width="864" height="1152" alt="雨夜窗边亮着一盏暖色台灯" fetchpriority="high">
       <div class="home-intro">
         <h1 data-heading tabindex="-1">在这里歇一会儿</h1>
-        <p>选一件你现在需要的事。</p>
+        <div class="comfort-card">
+          <p id="comfort-message" role="status" aria-atomic="true">今天的事，可以一件一件来。</p>
+          <button class="comfort-next" id="comfort-next" type="button" aria-label="换一句安慰语">
+            <span class="comfort-arrow" aria-hidden="true">↻</span>
+            换一句
+          </button>
+        </div>
       </div>
       <nav class="choices" aria-label="现在需要什么">
         <a class="choice choice-primary" href="#company">

@@ -70,20 +70,64 @@ h1, h2, p { margin: 0; }
   object-position: center 66%;
 }
 
-.home-intro { margin: 26px 3px 25px; }
+.home-intro { margin: 24px 0 20px; }
+.home-intro h1 { margin-inline: 3px; }
 h1, .company-copy h2, .active-card h2 {
   font: 700 clamp(30px, 8.8vw, 40px)/1.22 var(--serif);
   letter-spacing: .025em;
   text-wrap: balance;
 }
 
-.home-intro p, .company-copy p, .reminder-intro p {
+.company-copy p, .reminder-intro p {
   margin-top: 11px;
   color: var(--muted);
   font-size: 15px;
   line-height: 1.55;
   letter-spacing: .045em;
 }
+
+.comfort-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  min-height: 68px;
+  padding: 9px 12px;
+  margin-top: 13px;
+  border: 1px solid #52665d;
+  border-radius: 12px;
+  background: linear-gradient(105deg, #20312d, #1a2928);
+}
+
+.comfort-card p {
+  color: var(--paper);
+  font-size: 15px;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.comfort-next {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 44px;
+  padding: 0 2px;
+  border: 0;
+  background: transparent;
+  color: var(--amber-light);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.comfort-next::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.comfort-arrow { font-size: 18px; line-height: 1; }
 
 .choices { display: grid; gap: 14px; }
 .choice {

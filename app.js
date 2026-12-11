@@ -4,6 +4,21 @@
   const storageKey = 'liuzhandeng.reminder.v1';
   const minute = 60_000;
   const screens = [...document.querySelectorAll('[data-screen]')];
+  const comfortMessage = document.querySelector('#comfort-message');
+  const comfortNext = document.querySelector('#comfort-next');
+  const comfortMessages = [
+    comfortMessage.textContent,
+    '想不出下一步，就先待一会儿。',
+    '这一会儿，你不用解释什么。',
+    '歇一下，也是在照顾自己。',
+    '今天做得少一点也可以。',
+    '能做到哪儿，就先到哪儿。',
+    '如果事情太多，就先挑一件最省力的。',
+    '先歇一歇，等有力气了再说。',
+    '如果想找人陪，说一句「我有点累」就够了。',
+    '这一会儿，慢一点也可以。',
+  ];
+  let comfortIndex = 0;
   const rainToggle = document.querySelector('#rain-toggle');
   const rainLabel = document.querySelector('#rain-label');
   const rainStatus = document.querySelector('#rain-status');
@@ -53,6 +68,11 @@
     heading.tabIndex = -1;
     heading.focus({ preventScroll: true });
   }
+
+  comfortNext.addEventListener('click', () => {
+    comfortIndex = (comfortIndex + 1) % comfortMessages.length;
+    setText(comfortMessage, comfortMessages[comfortIndex]);
+  });
 
   function parseReminder(value) {
     if (value === null) return null;
