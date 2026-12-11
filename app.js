@@ -78,7 +78,7 @@
     if (value === null) return null;
     try {
       const data = JSON.parse(value);
-      if (typeof data?.note === 'string' && data.note.trim() &&
+      if (data && typeof data.note === 'string' && data.note.trim() &&
           Number.isSafeInteger(data.dueAt) && data.dueAt > 0 &&
           data.dueAt <= 8.64e15 && Number.isInteger(data.delay) &&
           data.delay >= 1 && data.delay <= 1440) {
@@ -252,11 +252,11 @@
     setRainStatus('');
     try {
       const Audio = window.AudioContext || window.webkitAudioContext;
-      audioContext ??= new Audio();
+      if (!audioContext) audioContext = new Audio();
       await audioContext.resume();
       if (request !== rainRequest || currentScreen !== 'company') return;
 
-      rainBuffer ??= makeRainBuffer(audioContext);
+      if (!rainBuffer) rainBuffer = makeRainBuffer(audioContext);
       const source = audioContext.createBufferSource();
       source.buffer = rainBuffer;
       source.loop = true;
@@ -314,7 +314,7 @@
 
   cancel.addEventListener('click', dismissReminder);
   finish.addEventListener('click', dismissReminder);
-  edit?.addEventListener('click', () => {
+  edit.addEventListener('click', () => {
     if (!reminder || reminder.dueAt <= Date.now()) {
       syncReminder();
       return;

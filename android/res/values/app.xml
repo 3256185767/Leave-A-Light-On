@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">留盏灯</string>
+    <string name="open_failed">暂时打不开留盏灯</string>
+    <string name="webview_unavailable">手机的网页组件启动失败。请检查系统 WebView 是否已启用或有可用更新，再回来重试。</string>
+    <string name="renderer_stopped">页面刚才中断了。可以重试打开，之前设下的提醒仍保存在手机里。</string>
+    <string name="retry">重试</string>
     <color name="background">#101D1D</color>
     <style name="AppTheme" parent="@android:style/Theme.Material.NoActionBar">
         <item name="android:windowBackground">@color/background</item>

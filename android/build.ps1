@@ -86,8 +86,6 @@ $workDirectory = Join-Path $workRoot "liuzhandeng-build-$buildId"
 $buildManifest = Join-Path $workDirectory 'AndroidManifest.xml'
 $buildResources = Join-Path $workDirectory 'res'
 $buildSources = Join-Path $workDirectory 'src'
-$assetsDirectory = Join-Path $workDirectory 'assets'
-$webDirectory = Join-Path $assetsDirectory 'web'
 $generatedDirectory = Join-Path $workDirectory 'generated'
 $classesDirectory = Join-Path $workDirectory 'classes'
 $dexDirectory = Join-Path $workDirectory 'dex'
@@ -105,20 +103,16 @@ $previousApk = Join-Path $outputDirectory ".previous-$buildId.apk"
 $previousJavaHome = $env:JAVA_HOME
 $env:JAVA_HOME = $JavaHome
 try {
-    foreach ($directory in @($outputDirectory, $signingDirectory, $webDirectory, $generatedDirectory, $classesDirectory, $dexDirectory)) {
+    foreach ($directory in @($outputDirectory, $signingDirectory, $generatedDirectory, $classesDirectory, $dexDirectory)) {
         [System.IO.Directory]::CreateDirectory($directory) | Out-Null
     }
     Copy-Item -LiteralPath $manifestPath -Destination $buildManifest
     Copy-Item -LiteralPath $resourceDirectory -Destination $buildResources -Recurse
     Copy-Item -LiteralPath $sourceDirectory -Destination $buildSources -Recurse
-    foreach ($asset in @('index.html', 'style.css', 'app.js', 'lamp.webp')) {
-        Copy-Item -LiteralPath (Join-Path $repoRoot $asset) -Destination $webDirectory
-    }
-
     Invoke-BuildTool $aapt2 @('compile', '--dir', $buildResources, '-o', $compiledResources)
     Invoke-BuildTool $aapt2 @(
         'link', '-I', $platformJar, '--manifest', $buildManifest, '--debug-mode',
-        '--java', $generatedDirectory, '-A', $assetsDirectory, '-o', $unsignedApk, $compiledResources
+        '--java', $generatedDirectory, '-o', $unsignedApk, $compiledResources
     )
 
     $sources = @(Get-ChildItem -LiteralPath $buildSources -Recurse -File -Filter '*.java' | Sort-Object FullName)
@@ -136,6 +130,12 @@ try {
     Add-Type -AssemblyName System.IO.Compression.FileSystem
     $archive = [System.IO.Compression.ZipFile]::Open($unsignedApk, [System.IO.Compression.ZipArchiveMode]::Update)
     try {
+        # Windows AAPT2 can emit backslashes in nested asset names, which Android cannot open.
+        foreach ($asset in @('index.html', 'style.css', 'app.js', 'lamp.webp')) {
+            [System.IO.Compression.ZipFileExtensions]::CreateEntryFromFile(
+                $archive, (Join-Path $repoRoot $asset), "assets/web/$asset", [System.IO.Compression.CompressionLevel]::Optimal
+            ) | Out-Null
+        }
         $dexFiles = Get-ChildItem -LiteralPath $dexDirectory -File -Filter 'classes*.dex' | Sort-Object Name
         foreach ($dexFile in $dexFiles) {
             [System.IO.Compression.ZipFileExtensions]::CreateEntryFromFile(
