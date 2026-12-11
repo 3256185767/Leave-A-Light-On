@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101d1d">
+  <meta name="description" content="打开一盏灯，安静待一会儿，或者记下下一件想做的事。">
+  <title>留盏灯</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <a class="due-banner" id="due-banner" href="#reminder" hidden>
+      <span class="icon icon-note" aria-hidden="true"></span>
+      <span>
+        <strong>到约好的时间了</strong>
+        <span id="due-banner-note"></span>
+      </span>
+      <span class="chevron" aria-hidden="true"></span>
+    </a>
+
+    <section class="screen home" data-screen="home">
+      <header class="topbar brand">
+        <span class="icon icon-lamp" aria-hidden="true"></span>
+        <span>留盏灯</span>
+      </header>
+      <img class="lamp-photo home-photo" src="lamp.webp" width="864" height="1152" alt="雨夜窗边亮着一盏暖色台灯" fetchpriority="high">
+      <div class="home-intro">
+        <h1 data-heading tabindex="-1">在这里歇一会儿</h1>
+        <p>选一件你现在需要的事。</p>
+      </div>
+      <nav class="choices" aria-label="现在需要什么">
+        <a class="choice choice-primary" href="#company">
+          <span class="icon icon-lamp" aria-hidden="true"></span>
+          <span class="choice-text">
+            <strong>陪我待一会儿</strong>
+            <span>开一盏灯，安静待一会儿</span>
+          </span>
+          <span class="chevron" aria-hidden="true"></span>
+        </a>
+        <a class="choice" href="#reminder">
+          <span class="icon icon-note" aria-hidden="true"></span>
+          <span class="choice-text">
+            <strong>帮我记住下一件事</strong>
+            <span>写下来，到时间再看</span>
+          </span>
+          <span class="chevron" aria-hidden="true"></span>
+        </a>
+      </nav>
+    </section>
+
+    <section class="screen company" data-screen="company" hidden>
+      <header class="topbar subbar">
+        <a class="back" href="#home"><span class="chevron" aria-hidden="true"></span>返回</a>
+        <h1 data-heading tabindex="-1">陪我待一会儿</h1>
+      </header>
+      <img class="lamp-photo company-photo" src="lamp.webp" width="864" height="1152" alt="雨夜窗边亮着一盏暖色台灯">
+      <div class="company-copy">
+        <h2>可以安静待着</h2>
+        <p>把手机放在旁边，歇一会儿。</p>
+        <button class="sound-button" type="button" id="rain-toggle" aria-pressed="false">
+          <span class="icon icon-sound" aria-hidden="true"></span>
+          <span id="rain-label">播放雨声</span>
+        </button>
+        <p class="sound-status" id="rain-status" role="status" hidden></p>
+      </div>
+    </section>
+
+    <section class="screen reminder" data-screen="reminder" hidden>
+      <header class="topbar">
+        <a class="back" href="#home"><span class="chevron" aria-hidden="true"></span>返回</a>
+      </header>
+      <div class="reminder-intro">
+        <h1 data-heading tabindex="-1">帮我记住下一件事</h1>
+        <p>先写下来，到时间再看。</p>
+      </div>
+      <form id="reminder-form" class="reminder-form" novalidate>
+        <div class="field">
+          <label for="reminder-note">想记住什么？</label>
+          <textarea id="reminder-note" placeholder="比如：给朋友回个消息" maxlength="160" rows="3" required></textarea>
+        </div>
+        <fieldset class="field time-field">
+          <legend>多久以后？</legend>
+          <div class="time-options">
+            <label><input type="radio" name="delay" value="5"><span>5 分钟</span></label>
+            <label><input type="radio" name="delay" value="15" checked><span>15 分钟</span></label>
+            <label><input type="radio" name="delay" value="30"><span>30 分钟</span></label>
+            <label><input type="radio" name="delay" value="custom"><span>自定义</span></label>
+          </div>
+          <div id="custom-field" class="custom-field" hidden>
+            <label for="custom-minutes">自定义时长</label>
+            <div class="number-field">
+              <input type="number" id="custom-minutes" inputmode="numeric" min="1" max="1440" step="1" placeholder="1–1440">
+              <span>分钟</span>
+            </div>
+          </div>
+        </fieldset>
+        <p id="form-error" class="error" role="alert" hidden></p>
+        <button class="primary-button" type="submit">设个提醒</button>
+        <p class="form-hint">页面打开时，到点会在这里提醒。</p>
+        <p class="form-hint" id="form-storage-note" role="status" hidden></p>
+      </form>
+
+      <div id="reminder-active" class="reminder-active" hidden>
+        <div class="active-card">
+          <span class="active-icon"><span class="icon icon-note" aria-hidden="true"></span></span>
+          <div role="status" aria-atomic="true">
+            <h2 id="active-title" tabindex="-1">提醒已经设好</h2>
+            <p id="active-note" class="active-note"></p>
+          </div>
+          <p id="active-time" class="active-time"></p>
+          <p id="active-countdown" class="countdown"></p>
+        </div>
+        <button class="primary-button" type="button" id="finish-reminder" hidden>知道了</button>
+        <div class="active-actions">
+          <button class="outline-button" type="button" id="edit-reminder">修改</button>
+          <button class="outline-button" type="button" id="cancel-reminder">取消提醒</button>
+        </div>
+        <p class="form-hint">提醒会在这个页面显示。</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
